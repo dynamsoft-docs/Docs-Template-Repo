@@ -702,7 +702,16 @@ function addParam(aTag, verText, fromSourse = null, needh3 = false) {
   } else {
     if (fromSourse == "sidebar") {
       // request link
-      if (!$(aTag).hasClass("activeLink")) {
+      // The active link may be an ancestor of the current page (for example a
+      // section landing page), so only skip the request when it points to the
+      // page already being shown.
+      const normalizePath = (path) =>
+        (path || "").toLowerCase().replace(/\/index\.html$/, "/");
+      const isSamePage =
+        aTag.origin === window.location.origin &&
+        normalizePath(aTag.pathname) ===
+          normalizePath(window.location.pathname);
+      if (!$(aTag).hasClass("activeLink") || !isSamePage) {
         RequestNewPage(aTag, hrefVal + hashStr, needh3);
       }
     } else if (fromSourse == "docContainer") {
