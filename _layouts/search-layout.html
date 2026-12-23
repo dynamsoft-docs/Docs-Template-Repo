@@ -80,11 +80,16 @@
   var product = getCurrentUrlProductName(document.URL)
   var lang = getCurrentUrlLang(document.URL, true)
   var isNeedFilter = "{{site.searchNeedFilter}}"
+  var isNeedLangFilter = "{{site.searchFilterByLang}}"
   var isUserInput = true
-  var searchIndexName = '{% if site.firstLevelUrl contains "web-twain" %}Crawler-DWT-Docs-New{% else %}{{ page.indexName }}{% endif %}'
+  var searchIndexName = '{{ page.indexName | default: site.searchIndexName }}'
   var isGlobalDocsIndex = searchIndexName == "Crawler-Global-Docs-New"
   var searchFacet = isGlobalDocsIndex ? "{{site.searchFacet}}" : "languagues"
   var searchFacetValue = isGlobalDocsIndex ? "{{site.searchFacetValue}}" : (lang ? lang : "core")
+  var searchFilters = searchFacet + ': "' + searchFacetValue + '"'
+  if (isGlobalDocsIndex && isNeedLangFilter == "true") {
+    searchFilters += ' AND languages: "' + (lang ? lang : "core") + '"'
+  }
 
   const mySearch = instantsearch({
     indexName: searchIndexName,
@@ -101,7 +106,7 @@
         snippetEllipsisText: "...",
         explain: ["*"],
         getRankingInfo: true,
-        filters: searchFacet + ': "' + searchFacetValue + '"'
+        filters: searchFilters
       }),
 
       instantsearch.widgets.refinementList({
@@ -117,20 +122,17 @@
             let temp_url = hit.url
             let temp_product = getCurrentUrlProductName(hit.url)
             let temp_lang = getCurrentUrlLang(hit.url, true)
+            let queryParams = []
             if (temp_product != product) {
-              temp_url += "?product=" + product
+              queryParams.push("product=" + product)
               if (lang && lang != "") {
-                temp_url += "&lang=" + lang
+                queryParams.push("lang=" + lang)
               }
-              temp_url += "&q=" + $("#custom-searchbox").val()
-            } else {
-              if (temp_lang != lang) {
-                temp_url += "?lang=" + lang
-                temp_url += "&q=" + $("#custom-searchbox").val()
-              } else {
-                temp_url += "?q=" + $("#custom-searchbox").val()
-              }
+            } else if (temp_lang != lang && lang && lang != "") {
+              queryParams.push("lang=" + lang)
             }
+            queryParams.push("q=" + $("#custom-searchbox").val())
+            temp_url += (temp_url.indexOf("?") >= 0 ? "&" : "?") + queryParams.join("&")
             var currentHost = location.host
             temp_url = temp_url.replace("www.dynamsoft.com", currentHost)
             return html`
@@ -174,8 +176,9 @@
             var temp_url = hit.url
             var currentHost = location.host
             temp_url = temp_url.replace("www.dynamsoft.com", currentHost)
+            temp_url += (temp_url.indexOf("?") >= 0 ? "&" : "?") + "q=" + $("#custom-searchbox").val()
             return html`
-                <a class="docs-hit" href="${temp_url}?q=${$("#custom-searchbox").val()}">
+                <a class="docs-hit" href="${temp_url}">
                     <div class="docs-hit-text">
                         <div class="docs-hit-title">${components.Highlight({ hit, attribute: 'title' })}</div>
                         <div class="docs-hit-snippet">${components.Snippet({ hit, attribute: 'content' })}</div>
