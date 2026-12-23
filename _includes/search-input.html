@@ -26,10 +26,15 @@
   var lang = getCurrentUrlLang(document.URL, true)
   var isNeedFilter = "{{site.searchNeedFilter}}"
   var isUserInput = true
+  var isNeedLangFilter = "{{site.searchFilterByLang}}"
   var searchIndexName = "{{site.searchIndexName}}"
   var isGlobalDocsIndex = searchIndexName == "Crawler-Global-Docs-New"
   var searchFacet = isGlobalDocsIndex ? "{{site.searchFacet}}" : "languagues"
   var searchFacetValue = isGlobalDocsIndex ? "{{site.searchFacetValue}}" : (lang ? lang : "core")
+  var searchFilters = searchFacet + ': "' + searchFacetValue + '"'
+  if (isGlobalDocsIndex && isNeedLangFilter == "true") {
+    searchFilters += ' AND languages: "' + (lang ? lang : "core") + '"'
+  }
 
   const mySearch = instantsearch({
     indexName: searchIndexName,
@@ -54,7 +59,7 @@
         removeWordsIfNoResults: "none",
         explain: ["*"],
         getRankingInfo: true,
-        filters: searchFacet + ': "' + searchFacetValue + '"'
+        filters: searchFilters
       }),
 
       instantsearch.widgets.refinementList({
@@ -70,20 +75,17 @@
             let temp_url = hit.url
             let temp_product = getCurrentUrlProductName(hit.url)
             let temp_lang = getCurrentUrlLang(hit.url, true)
+            let queryParams = []
             if (temp_product != product) {
-              temp_url += "?product=" + product
+              queryParams.push("product=" + product)
               if (lang && lang != "") {
-                temp_url += "&lang=" + lang
+                queryParams.push("lang=" + lang)
               }
-              temp_url += "&q=" + $("#searchbox").val()
-            } else {
-              if (temp_lang != lang) {
-                temp_url += "?lang=" + lang
-                temp_url += "&q=" + $("#searchbox").val()
-              } else {
-                temp_url += "?q=" + $("#searchbox").val()
-              }
+            } else if (temp_lang != lang && lang && lang != "") {
+              queryParams.push("lang=" + lang)
             }
+            queryParams.push("q=" + $("#searchbox").val())
+            temp_url += (temp_url.indexOf("?") >= 0 ? "&" : "?") + queryParams.join("&")
             var currentHost = location.host
             temp_url = temp_url.replace("www.dynamsoft.com", currentHost)
             return html`
@@ -113,9 +115,10 @@
             var temp_url = hit.url
             var currentHost = location.host
             temp_url = temp_url.replace("www.dynamsoft.com", currentHost)
+            temp_url += (temp_url.indexOf("?") >= 0 ? "&" : "?") + "q=" + $("#searchbox").val()
             return html`
                 <div>
-                    <div class="hit-title"><a href="${temp_url}?q=${$("#searchbox").val()}">${components.Highlight({ hit, attribute: 'title' })}</a></div>
+                    <div class="hit-title"><a href="${temp_url}">${components.Highlight({ hit, attribute: 'title' })}</a></div>
                     <div class="hit-content">${components.Snippet({ hit, attribute: 'content' })}</div>
                 </div>
             `
