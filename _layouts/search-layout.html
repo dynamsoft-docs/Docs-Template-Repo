@@ -80,14 +80,46 @@
   var product = getCurrentUrlProductName(document.URL)
   var lang = getCurrentUrlLang(document.URL, true)
   var isNeedFilter = "{{site.searchNeedFilter}}"
-  var isNeedLangFilter = "{{site.searchFilterByLang}}"
   var isUserInput = true
-  var searchIndexName = '{{ page.indexName | default: site.searchIndexName }}'
+  var searchIndexName = '{% if site.firstLevelUrl contains "web-twain" %}Crawler-DWT-Docs-New{% else %}{{ page.indexName | default: site.searchIndexName }}{% endif %}'
   var isGlobalDocsIndex = searchIndexName == "Crawler-Global-Docs-New"
   var searchFacet = isGlobalDocsIndex ? "{{site.searchFacet}}" : "languagues"
   var searchFacetValue = isGlobalDocsIndex ? "{{site.searchFacetValue}}" : (lang ? lang : "core")
+  var searchFilterByLang = isGlobalDocsIndex && "{{site.searchFilterByLang}}" == "true"
+
+  // Remap legacy per-product indexes to the unified global index in the shared template.
+  if (searchIndexName == "Crawler-DBR-Docs-New") {
+    searchIndexName = "Crawler-Global-Docs-New"
+    isGlobalDocsIndex = true
+    isNeedFilter = "true"
+    searchFacet = "product"
+    searchFacetValue = "Barcode Reader"
+    searchFilterByLang = true
+  } else if (searchIndexName == "Crawler-DCV-Docs-New") {
+    searchIndexName = "Crawler-Global-Docs-New"
+    isGlobalDocsIndex = true
+    isNeedFilter = "true"
+    searchFacet = "product"
+    searchFacetValue = "Capture Vision"
+    searchFilterByLang = true
+  } else if (searchIndexName == "Crawler-DWT-Docs-New") {
+    searchIndexName = "Crawler-Global-Docs-New"
+    isGlobalDocsIndex = true
+    isNeedFilter = "true"
+    searchFacet = "product"
+    searchFacetValue = "Web Twain"
+    searchFilterByLang = false
+  } else if (searchIndexName == "Crawler-FAQ-Docs") {
+    searchIndexName = "Crawler-Global-Docs-New"
+    isGlobalDocsIndex = true
+    isNeedFilter = "true"
+    searchFacet = "page_type"
+    searchFacetValue = "faq"
+    searchFilterByLang = false
+  }
+
   var searchFilters = searchFacet + ': "' + searchFacetValue + '"'
-  if (isGlobalDocsIndex && isNeedLangFilter == "true") {
+  if (isGlobalDocsIndex && searchFilterByLang) {
     searchFilters += ' AND languages: "' + (lang ? lang : "core") + '"'
   }
 
