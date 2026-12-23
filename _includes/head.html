@@ -62,8 +62,8 @@
 <link rel="stylesheet" href="{{ assetsPath }}/css/docs/basis.min.css?v={{ 'now' | date: "%s"}}" />
 <link rel="stylesheet" href="{{ assetsPath }}/css/docs/footer.css" />
 
-<script type="text/javascript" src="{{ assetsPath }}/lib/algolia/algoliasearch-lite.umd.js"></script>
-<script type="text/javascript" src="{{ assetsPath }}/lib/algolia/instantsearch.production.min.js"></script>
+<script src="{{ assetsPath }}/lib/algolia/algoliasearch-lite.umd.js"></script>
+<script src="{{ assetsPath }}/lib/algolia/instantsearch.production.min.js"></script>
 <link rel="stylesheet" href="{{ assetsPath }}/lib/algolia/satellite.min.css">
 <link rel="stylesheet" href="{{ assetsPath }}/css/docs/algoliaSearch.css" />
 
@@ -110,31 +110,31 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/normalize-whitespace/prism-normalize-whitespace.min.js"></script>
 
-<script type="text/javascript" src="{{assetsPath}}/lib/mermaid/dist/mermaid.min.js"></script>
-<script type="text/javascript" src="{{ site.assets }}js/jquery-3.5.0.min.js"></script>
-<script type="text/javascript" src="{{ site.assets }}js/bootstrap.min.js"></script>
+<script src="{{assetsPath}}/lib/mermaid/dist/mermaid.min.js"></script>
+<script src="{{ site.assets }}js/jquery-3.5.0.min.js"></script>
+<script src="{{ site.assets }}js/bootstrap.min.js"></script>
 <script src="{{ assetsPath }}/js/util.min.js"></script>
 <script src="{{ assetsPath }}/js/site.min.js"></script>
 <script src="{{ assetsPath }}/js/header.min.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ site.assets }}js/ds-jquery-bs.min.js"></script>
+<script src="{{ site.assets }}js/ds-jquery-bs.min.js"></script>
 
 {%- if site.useJSVersionV3 -%}
-<script type="text/javascript" src="{{ site.assets }}js/docsLangLatestVersion.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ site.assets }}js/docsFirstArchiveVersion.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ site.assets }}js/index-banner-v3.min.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ site.assets }}js/historymanage-v3.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/docsLangLatestVersion.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/docsFirstArchiveVersion.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/index-banner-v3.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/historymanage-v3.min.js?v={{ 'now' | date: "%s"}}"></script>
 {%- elsif site.useVersionTreeV2 -%}
-<script type="text/javascript" src="{{ assetsPath }}/js/docs/index-banner-two.min.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ assetsPath }}/js/docs/historymanage-two.min.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ site.assets }}js/setLatestVersion.js"></script>
+<script src="{{ assetsPath }}/js/docs/index-banner-two.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ assetsPath }}/js/docs/historymanage-two.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/setLatestVersion.js"></script>
 {%- else -%}
-<script type="text/javascript" src="{{ site.assets }}js/docsLangLatestVersion.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ assetsPath }}/js/docs/index-banner.min.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ assetsPath }}/js/docs/historymanage.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/docsLangLatestVersion.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ assetsPath }}/js/docs/index-banner.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ assetsPath }}/js/docs/historymanage.min.js?v={{ 'now' | date: "%s"}}"></script>
 {%- endif -%}
 
-<script type="text/javascript" src="{{ assetsPath }}/js/docs/layout.min.js?v={{ 'now' | date: "%s"}}"></script>
-<script type="text/javascript" src="{{ site.assets }}js/anchor.min.js"></script>
+<script src="{{ assetsPath }}/js/docs/layout.min.js?v={{ 'now' | date: "%s"}}"></script>
+<script src="{{ site.assets }}js/anchor.min.js"></script>
 
 {%- if page.hasCustomLdJson -%}
     {{page.customLdJsonScript}}
