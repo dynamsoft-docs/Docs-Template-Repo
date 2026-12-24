@@ -181,7 +181,7 @@
         {%- include page_footer.html -%}
     </footer>
 
-    <!-- <script type="text/javascript">
+    <!-- <script>
         var myMermaid = null
         var mermaidInterval = setInterval(async function() {
             if (mermaid) {
@@ -213,7 +213,7 @@
         })
     </script>
     {%- else -%}
-    <script type="text/javascript">
+    <script>
         var sideBarIframeSrc = "{{site.firstLevelUrl}}/Hide_Tree_Page.html";
         var highlightMenu = "{{page.highlightMenu}}";
         anchors.add();
@@ -221,7 +221,7 @@
     </script>
     {%- endif -%}
     {%- include livehelp.html -%}
-    <script type="text/javascript">
+    <script>
         function getCookie(name) {
             var arr, reg = new RegExp("(^| )" + name + "=([^;]*)(;|$)");
             return (arr = document.cookie.match(reg)) ? unescape(arr[2]) : null;
