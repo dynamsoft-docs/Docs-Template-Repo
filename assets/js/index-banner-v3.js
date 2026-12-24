@@ -943,6 +943,7 @@ function getDocumentationText(product, lang) {
         lang = lang == "js" ? "javascript" : lang;
         lang = ['objective-c', 'objc', 'swift', 'ios'].indexOf(lang) >= 0 ? "iOS" : lang;
         lang = ['cpp', 'c++', 'cplusplus'].indexOf(lang) >= 0 ? "C++" : lang;
+        lang = lang == "nodejs" ? "Node.js" : lang;
         lang = lang.charAt(0).toUpperCase() + lang.slice(1); // Capitalize the first letter
         lang = lang == "IOS" ? "iOS" : lang
         productName = product == "dbr" ? "Barcode Reader" : "Capture Vision";
