@@ -27,16 +27,17 @@ var docsLangLatestVersion = {
         cordova: "1.0.5",
         reactNative: "3.6.6000",
         maui: "3.6.6000",
-        nodejs: "2.6.1000",
+        nodejs: "3.6.6000",
         python: "3.6.6000",
         java: "3.6.6000"
     },
     mrz: {
-        android: "3.4.1000",
-        ios: "3.4.1000",
-        flutter: "3.2.5000",
-        maui: "3.0.5200",
-        javascript: "3.1.0"
+        android: "3.6.2000",
+        ios: "3.6.2000",
+        flutter: "3.4.1300",
+        maui: "3.6.2000",
+        javascript: "4.1.0",
+        reactNative: "3.4.1310"
     },
     dce: {
         core: "4.2.10",
